@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicole Villanueva | Luxury Web Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #b8964d;
+            --beige: #f5f1e8; /* Ang iyong beige background */
+            --dark: #1a1a1a;
+            --border-color: rgba(184, 150, 77, 0.4);
+        }
+
+        /* --- GLOBAL BORDER (Professional Frame) --- */
+        html {
+            border: 15px solid var(--gold); /* Main professional frame */
+            min-height: 100%;
+            box-sizing: border-box;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--beige); 
+            color: var(--dark); 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav { 
+            position: fixed; top: 40px; right: 60px;
+            z-index: 1000;
+            display: flex; gap: 40px;
+        }
+        nav a { 
+            text-decoration: none; color: var(--dark); font-size: 0.75rem; 
+            font-weight: 700; letter-spacing: 3px; transition: 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+        nav a:hover { color: var(--gold); border-bottom: 1px solid var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; 
+            padding-left: 10%; position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero h2 { font-size: 1rem; letter-spacing: 10px; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 6.5rem); line-height: 1.1; margin-bottom: 25px; }
+        .hero .accent-text { font-style: italic; font-weight: 400; color: var(--gold); }
+        .hero p { letter-spacing: 4px; font-weight: 400; color: var(--dark); opacity: 0.8; }
+
+        /* --- SECTION STYLING --- */
+        section { 
+            padding: 120px 10%; 
+            border-bottom: 1px solid var(--border-color); 
+            position: relative;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .image-frame { 
+            position: relative; padding: 25px; 
+            border: 1px solid var(--gold); 
+            background: white;
+            box-shadow: 15px 15px 0px var(--gold); /* Professional shadow block */
+        }
+        .image-frame img { width: 100%; display: block; filter: grayscale(20%); }
+
+        .about-text h3 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 35px; line-height: 1.2; }
+        .about-text p { font-size: 1.1rem; color: #444; margin-bottom: 25px; text-align: justify; }
+
+        /* --- STATS SECTION --- */
+        .stats { 
+            display: flex; justify-content: space-between; 
+            border: 1px solid var(--gold); 
+            padding: 50px; margin-top: 60px;
+            background: rgba(255,255,255,0.3);
+        }
+        .stat-item { text-align: center; }
+        .stat-item h4 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); margin-bottom: 5px; }
+        .stat-item p { font-size: 0.8rem; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
+
+        /* --- WORK SECTION --- */
+        .project-header { margin-bottom: 80px; }
+        .project-header h3 { font-family: 'Playfair Display'; font-size: 4.5rem; }
+        .project-header p { color: var(--gold); font-weight: 700; letter-spacing: 2px; }
+
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .project-card { 
+            text-decoration: none; color: inherit; display: block;
+            border: 1px solid var(--border-color); padding: 30px;
+            transition: 0.4s ease-in-out; background: white;
+        }
+        .project-card:hover { 
+            background: var(--dark); color: white;
+            transform: translateY(-10px);
+        }
+        .project-card img { width: 100%; height: 420px; object-fit: cover; margin-bottom: 25px; }
+        .project-card .category { font-size: 0.75rem; color: var(--gold); font-weight: 700; letter-spacing: 3px; margin-bottom: 15px; }
+        .project-card h4 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 12px; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-box { 
+            padding: 100px 50px; text-align: center; 
+            background: var(--dark); color: white;
+            border: 1px solid var(--gold);
+        }
+        .contact-box h3 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 30px; }
+        .contact-btn {
+            display: inline-block; padding: 22px 60px; border: 1px solid var(--gold);
+            text-decoration: none; color: white; font-weight: 700; letter-spacing: 4px;
+            margin-top: 40px; transition: 0.5s;
+        }
+        .contact-btn:hover { background: var(--gold); color: var(--dark); }
+
+        /* --- FOOTER --- */
+        footer { 
+            padding: 60px 10%; display: flex; justify-content: space-between; 
+            font-size: 0.7rem; letter-spacing: 2px; opacity: 0.7; 
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            html { border-width: 8px; }
+            .about-wrap, .project-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 4rem; }
+            nav { position: relative; top: 20px; right: 0; justify-content: center; padding-bottom: 20px; }
+            .stats { flex-direction: column; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#work">WORK</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h2>Nicole Villanueva</h2>
+        <h1>Building your <br><span class="accent-text">Powerful Digital Asset.</span></h1>
+        <p>WEB DESIGN // LUXURY BRANDING // 2026</p>
+    </section>
+
+    <section id="about">
+        <div class="about-wrap">
+            <div class="image-frame">
+                <img src="https://i.ibb.co/XxgJ75sh/Messenger-creation-5221-F31-A-3-F29-4536-ACED-BB7-EEE7008-EA.jpg" alt="Nicole Villanueva">
+            </div>
+            <div class="about-text">
+                <h3>The Architect of <br>Digital Elegance</h3>
+                <p>I am Nicole Villanueva, a Web Designer dedicated to transforming businesses into premium digital experiences. I specialize in high-end aesthetics—blending minimalist design with functional code.</p>
+                <p>Based in Bulan, Sorsogon, I help real estate professionals and boutique brands stand out through meticulous design and strategic digital presence.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>04</h4>
+                        <p>Live Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <p>Aesthetic Focus</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>2026</h4>
+                        <p>Service Ready</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="project-header">
+            <p>(04) TOTAL PROJECTS</p>
+            <h3>Selected Works</h3>
+        </div>
+
+        <div class="project-grid">
+            <a href="https://nicolevillanieva-afk.github.io/nicoreoa-s-penthouse/" target="_blank" class="project-card">
+                <div class="category">REAL ESTATE</div>
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Azure Penthouse">
+                <h4>The Azure Penthouse</h4>
+                <p>Luxury property landing page with premium aesthetics.</p>
+            </a>
+
+            <a href="https://nicolevillanieva-afk.github.io/Sugar-Bloom-/" target="_blank" class="project-card">
+                <div class="category">FOOD & BEVERAGE</div>
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Sugar & Bloom">
+                <h4>Sugar & Bloom</h4>
+                <p>Aesthetic digital menu for boutique bakeries.</p>
+            </a>
+
+            <a href="https://nicolevillanieva-afk.github.io/wedding-invitation/" target="_blank" class="project-card">
+                <div class="category">EVENTS</div>
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622" alt="Wedding Invitation">
+                <h4>Digital Invitation</h4>
+                <p>Minimalist wedding invites for the modern couple.</p>
+            </a>
+
+            <a href="https://nicolevillanieva-afk.github.io/nicky-s-coffee-shop/" target="_blank" class="project-card">
+                <div class="category">LIFESTYLE</div>
+                <img src="https://i.ibb.co/0VBK3ZSY/Roasted-coffee-beans.jpg" alt="Coffee Shop">
+                <h4>Nicky's Coffee Shop</h4>
+                <p>Clean and cozy digital experience for coffee brands.</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h3>Let’s Start a <br>Conversation</h3>
+            <p style="opacity: 0.6; letter-spacing: 2px;">Now accepting commissions for Q1 2026</p>
+            
+            <div style="margin-top: 50px;">
+                <p style="font-size: 1.5rem; color: var(--gold); font-family: 'Playfair Display';">nicolevillanieva@gmail.com</p>
+                <p style="letter-spacing: 3px; margin-top: 10px;">+63 956 761 8828</p>
+            </div>
+
+            <a href="YOUR_INSTAGRAM_LINK_HERE" class="contact-btn">DM ON INSTAGRAM</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 NICOLE VILLANUEVA</p>
+        <p>SORSOGON, PH // WEB ARCHITECT</p>
+        <p><a href="#home" style="text-decoration:none; color:inherit;">BACK TO TOP ↑</a></p>
+    </footer>
+
+</body>
+</html>
